@@ -118,6 +118,43 @@
       detailImage: 'assets/images/gallery_3.jpg'
     },
     {
+      id: 'blush-rose',
+      slug: 'blush-rose-botanical',
+      name: 'Blush Rose Botanical',
+      couple: 'Raka & Sekar',
+      badge: 'Edisi Dengan Foto · Floral Romantis',
+      photoMode: 'dengan-foto',
+      photoLabel: 'Dengan Foto',
+      categories: ['floral', 'klasik'],
+      categoryLabels: ['Floral & Botani', 'Klasik & Vintage'],
+      tier: 'Mahkota',
+      priceNumber: 199000,
+      priceLabel: 'Mulai Rp 199.000',
+      orderPackage: 'Paket Mahkota (Rp 199.000)',
+      colors: ['rose', 'burgundy', 'ivory', 'emas'],
+      statusTag: 'Baru',
+      topRank: null,
+      isNew: true,
+      popularity: 92,
+      url: 'demos/theme-pink/index.html',
+      supportsGuestParam: true,
+      description:
+        'Nuansa dusty rose dan blush floral dengan tirai tangkai bunga yang menyibak lembut saat undangan dibuka, lengkap dengan musik latar dan amplop digital.',
+      highlights: [
+        'Tirai tangkai bunga animasi halus saat sampul dibuka',
+        'Palet dusty rose & sage yang romantis dan hangat',
+        'Amplop digital & konfirmasi kehadiran terintegrasi'
+      ],
+      variants: [
+        { name: 'Dusty Rose & Burgundy', hex: '#9E6374', bg: '#6D3B4C', surface: '#FDF8F9', accent: '#9E6374', text: '#FDF8F9', innerText: '#6D3B4C' },
+        { name: 'Blush Cream', hex: '#D48A9B', bg: '#7A394A', surface: '#FDF8F9', accent: '#D4AF37', text: '#FDF8F9', innerText: '#7A394A' }
+      ],
+      styleMood: 'botanical',
+      coverImage: 'demos/theme-pink/assets/images/cover_pink.jpg',
+      galleryImage: 'demos/theme-pink/assets/images/left_showcase_pink.jpg',
+      detailImage: 'demos/theme-pink/assets/images/gallery_1.jpg'
+    },
+    {
       id: 'keraton-heritage',
       slug: 'keraton-jogja-heritage',
       name: 'Keraton Jogja Heritage',

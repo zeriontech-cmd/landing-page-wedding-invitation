@@ -18,6 +18,7 @@ zerion-studio/
 │   └── images/                                 # Aset visual & tekstur botani
 ├── demos/
 │   ├── vintage-navy/                           # Demo flagship Vintage Navy Luxury (self-contained)
+│   ├── theme-pink/                             # Demo tema Blush Rose Botanical (self-contained)
 │   ├── rustic-ivory.html                       # Demo tema Rustic Botanical Ivory (Tanpa Foto)
 │   └── editorial-noir.html                     # Demo tema Editorial Noir & Gold
 └── design-system/zerion-tech-studio/
