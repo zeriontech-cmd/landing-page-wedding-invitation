@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: Editorial Noir & Gold — Dimas & Nadia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #111317;
+      color: #F4F1EA;
+      margin: 0;
+    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+</head>
+<body class="antialiased">
+  <section id="cover" class="fixed inset-0 z-50 flex flex-col justify-end p-6 text-left"
+    style="background: linear-gradient(180deg, rgba(17,19,23,0.3) 0%, rgba(17,19,23,0.92) 72%, #111317 100%), url('../assets/images/couple_banner.jpg') center/cover no-repeat;">
+    <div class="max-w-xs mx-auto w-full pb-6">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold">The Wedding Issue · No. 03</p>
+      <h1 class="font-editorial text-4xl font-bold text-white mt-2 leading-tight">Dimas &amp; Nadia</h1>
+      <p class="text-xs text-white/75 mt-2">Sabtu, 26 Desember 2026 · Jakarta Selatan</p>
+      <div class="mt-6 pt-4 border-t border-white/15">
+        <p class="text-[11px] uppercase tracking-widest text-white/60">Undangan Khusus Untuk</p>
+        <p id="guest-name" class="font-editorial italic text-xl text-[#F0D080] mt-0.5 mb-5">Tamu Undangan</p>
+        <button id="open-btn" type="button" class="w-full py-3 px-6 rounded-full bg-[#D4AF37] text-[#111317] font-semibold text-xs uppercase tracking-[0.2em] cursor-pointer hover:bg-[#E5C158] transition">
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="content" class="max-w-md mx-auto px-5 py-10 space-y-10 opacity-0 transition-opacity duration-500">
+    <header class="text-center border-b border-white/10 pb-8">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">Editorial Monochrome</p>
+      <h2 class="font-editorial text-4xl font-bold mt-2">Dimas &amp; Nadia</h2>
+      <p class="font-editorial italic text-sm text-white/75 mt-3">"Two lives, one quiet promise under the evening sky."</p>
+      <div class="mt-6 rounded-2xl overflow-hidden border border-white/15 aspect-[4/5]">
+        <img src="../assets/images/couple_banner.jpg" alt="Foto Dimas dan Nadia" class="w-full h-full object-cover">
+      </div>
+    </header>
+
+    <section class="grid grid-cols-2 gap-3 text-center">
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Akad Nikah</p>
+        <p class="font-editorial text-lg font-bold mt-1">09.00 WIB</p>
+        <p class="text-xs text-white/70 mt-1">Glass House, Kemang</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Resepsi</p>
+        <p class="font-editorial text-lg font-bold mt-1">18.30 WIB</p>
+        <p class="text-xs text-white/70 mt-1">Ballroom Senopati</p>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-[#D4AF37] text-center">Pre-Wedding Gallery</p>
+      <div class="grid grid-cols-2 gap-3">
+        <img src="../assets/images/gallery_1.jpg" alt="Cincin dan bunga" class="rounded-xl aspect-[4/3] object-cover border border-white/10">
+        <img src="../assets/images/gallery_2.jpg" alt="Momen pre-wedding" class="rounded-xl aspect-[4/3] object-cover border border-white/10">
+      </div>
+    </section>
+
+    <section class="p-5 rounded-2xl bg-white/5 border border-[#D4AF37]/40 text-center">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-[#D4AF37]">Tanda Kasih</p>
+      <p class="text-xs text-white/75 mt-1">Bank Mandiri · 1320088192011</p>
+      <p class="text-xs font-semibold text-white mt-0.5 mb-3">a.n. Dimas Saputra</p>
+      <button id="copy-btn" type="button" class="px-4 py-2 rounded-full border border-[#D4AF37]/60 text-xs uppercase tracking-widest text-[#F0D080] cursor-pointer hover:bg-[#D4AF37] hover:text-[#111317] transition">
+        Salin Rekening
+      </button>
+    </section>
+
+    <footer class="text-center text-xs text-white/50 pb-6">
+      Demo Tema Editorial Noir &amp; Gold · Zerion Tech Studio
+    </footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const guestEl = document.getElementById('guest-name');
+    const rawV = params.get('v');
+    let guest = params.get('to') || '';
+    if (rawV) {
+      try { guest = decodeURIComponent(escape(atob(rawV.replace(/-/g, '+').replace(/_/g, '/')))); } catch {}
+    }
+    if (guest.trim()) guestEl.textContent = guest.trim();
+
+    const cover = document.getElementById('cover');
+    const content = document.getElementById('content');
+    const openInvitation = () => {
+      cover.style.display = 'none';
+      content.classList.remove('opacity-0');
+    };
+    document.getElementById('open-btn').addEventListener('click', openInvitation);
+    if (params.has('open')) openInvitation();
+
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('1320088192011'); } catch {}
+      copyBtn.textContent = 'Nomor Rekening Tersalin';
+      setTimeout(() => { copyBtn.textContent = 'Salin Rekening'; }, 2000);
+    });
+  </script>
+</body>
+</html>

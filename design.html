@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Desain Undangan Digital — Zerion Tech Studio</title>
+  <meta name="description" content="Jelajahi katalog lengkap undangan pernikahan digital Zerion Tech Studio: edisi dengan foto, tanpa foto (syar'i), adat nusantara, floral, hingga modern editorial.">
+  <meta name="theme-color" content="#17283C">
+
+  <!-- Google Fonts: Great Vibes, Cormorant Infant, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#0F1B29', 900: '#17283C', 800: '#1F334D' },
+            slateAtelier: { 700: '#3D5D75', 600: '#476882', 500: '#557A95' },
+            ivory: '#FDFBF7',
+            cream: '#F6F1E7',
+            parchment: '#ECE4D0',
+            gold: { 700: '#8B600A', 600: '#B8860B', 400: '#D4AF37', 200: '#F0D080' },
+            charcoal: '#1E1C1A',
+            brown: '#4A3828'
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Infant"', 'Georgia', 'serif'],
+            ui: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Craft Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="bg-museum-canvas">
+  <a href="#main" class="skip-link">Lewati ke katalog desain</a>
+
+  <!-- ══════════════════════════════════════════════════
+       STICKY NAVIGATION HEADER
+  ══════════════════════════════════════════════════ -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 bg-[#17283C]/95 border-b border-[#D4AF37]/25 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 text-[#FDFBF7] no-underline group">
+        <span class="w-10 h-10 rounded-full border border-[#D4AF37]/70 bg-[#17283C]/80 flex items-center justify-center font-serif text-lg font-bold text-[#F0D080] group-hover:border-[#F0D080] transition">
+          Z
+        </span>
+        <div>
+          <span class="block font-serif text-xl font-bold tracking-wide leading-none">Zerion Tech Studio</span>
+          <span class="block font-ui text-[10px] uppercase tracking-[0.22em] text-[#F0D080] mt-1">Atelier Undangan Digital</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-ui text-xs uppercase tracking-[0.16em] text-[#FDFBF7]/90 whitespace-nowrap" aria-label="Navigasi utama">
+        <a href="index.html" class="hover:text-[#F0D080] transition py-2">Beranda</a>
+        <a href="design.html" aria-current="page" class="text-[#F0D080] font-semibold py-2 border-b border-[#F0D080]">Semua Desain</a>
+        <a href="index.html#fitur" class="hover:text-[#F0D080] transition py-2">Fitur</a>
+        <a href="index.html#harga" class="hover:text-[#F0D080] transition py-2">Paket Harga</a>
+        <a href="index.html#faq" class="hover:text-[#F0D080] transition py-2">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-order data-order-package="Konsultasi Awal"
+          class="hidden sm:inline-flex btn-gold-pill py-2.5 px-5 text-[11px] whitespace-nowrap">
+          Konsultasi Gratis
+        </button>
+
+        <button id="mobile-menu-btn" type="button"
+          class="lg:hidden w-11 h-11 rounded-full border border-white/25 bg-[#17283C] text-white flex items-center justify-center cursor-pointer"
+          aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#17283C] border-t border-[#D4AF37]/30 px-5 py-6 space-y-4 shadow-2xl">
+      <nav class="flex flex-col gap-3 font-ui text-xs uppercase tracking-[0.18em] text-[#FDFBF7]" aria-label="Navigasi mobile">
+        <a href="index.html" class="py-2.5 border-b border-white/10">Beranda Utama</a>
+        <a href="design.html" class="py-2.5 border-b border-white/10 text-[#F0D080]">Semua Koleksi Desain</a>
+        <a href="index.html#fitur" class="py-2.5 border-b border-white/10">Fitur Undangan</a>
+        <a href="index.html#harga" class="py-2.5 border-b border-white/10">Paket &amp; Harga</a>
+        <a href="index.html#faq" class="py-2.5 border-b border-white/10">Pertanyaan Umum</a>
+      </nav>
+      <button type="button" data-open-order data-order-package="Konsultasi Awal" class="btn-gold-pill w-full">
+        Konsultasi via WhatsApp
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ══════════════════════════════════════════════════
+         1. COMPACT EDITORIAL INTRO BANNER
+    ══════════════════════════════════════════════════ -->
+    <section class="bg-[#17283C] text-[#FDFBF7] pt-28 pb-12 px-5 border-b border-[#D4AF37]/25">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <nav aria-label="Breadcrumb" class="font-ui text-xs text-[#CBD5E1] flex items-center gap-2">
+            <a href="index.html" class="hover:text-[#F0D080] transition">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#F0D080]">Koleksi Desain</span>
+          </nav>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+            Koleksi Desain <span class="font-script font-normal text-[#F0D080] text-5xl sm:text-6xl">Undangan</span>
+          </h1>
+          <p class="text-[#CBD5E1] text-base sm:text-lg leading-relaxed">
+            Pilih tema siap pakai sesuai selera acara Anda—dari edisi dengan foto, tanpa foto (syar’i), adat daerah, hingga gaya modern minimalis.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4 font-ui text-xs text-[#CBD5E1] shrink-0">
+          <div class="px-4 py-2.5 rounded-2xl border border-[#D4AF37]/30 bg-white/5">
+            <span class="block text-[10px] uppercase tracking-widest text-[#F0D080]">Siap Pakai</span>
+            <span class="font-bold text-sm text-[#FDFBF7]">12+ Tema Kurasi</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl border border-[#D4AF37]/30 bg-white/5">
+            <span class="block text-[10px] uppercase tracking-widest text-[#F0D080]">Penyesuaian</span>
+            <span class="font-bold text-sm text-[#FDFBF7]">Warna &amp; Teks Bebas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         2. STICKY FILTER & SEARCH BAR
+    ══════════════════════════════════════════════════ -->
+    <section id="katalog-controls" class="px-5 pt-6 pb-4 md:sticky md:top-20 z-30 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E5DEC9]">
+      <div class="max-w-7xl mx-auto bg-white border border-[#E2DACB] rounded-2xl shadow-sm p-4 sm:p-5 space-y-4">
+        <!-- Row 1: Format Photo Toggle + Search Box -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="hidden sm:inline font-serif text-2xl font-bold text-[#17283C]">
+              Cari gaya <span class="font-script font-normal text-[#8B600A] text-3xl">impian</span>
+            </span>
+
+            <div class="inline-flex w-full sm:w-auto rounded-full border border-[#D9D2C5] p-1 bg-[#FAF8F4]" role="group" aria-label="Pilih format foto undangan">
+              <button type="button" data-format-btn="semua" aria-pressed="true"
+                class="flex-1 sm:flex-initial px-4 py-2 rounded-full font-ui text-xs font-semibold cursor-pointer transition min-h-[36px]">
+                Semua
+              </button>
+              <button type="button" data-format-btn="dengan-foto" aria-pressed="false"
+                class="flex-1 sm:flex-initial px-4 py-2 rounded-full font-ui text-xs font-semibold cursor-pointer transition min-h-[36px]">
+                Dengan Foto
+              </button>
+              <button type="button" data-format-btn="tanpa-foto" aria-pressed="false"
+                class="flex-1 sm:flex-initial px-4 py-2 rounded-full font-ui text-xs font-semibold cursor-pointer transition min-h-[36px]">
+                Tanpa Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80">
+            <label for="catalog-search" class="sr-only">Cari tema undangan</label>
+            <svg class="w-4 h-4 text-[#4A3828] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input id="catalog-search" type="search" placeholder="Cari: jawa, navy, tanpa foto, floral..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-full border border-[#D9D2C5] bg-[#FAF8F4] focus:bg-white font-ui text-sm text-[#1E1C1A] transition">
+            <button id="catalog-search-clear" type="button" aria-label="Hapus kata pencarian"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#ECE4D0] text-[#17283C] hover:bg-[#17283C] hover:text-white items-center justify-center flex cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Style & Tier Pill Strip -->
+        <div id="catalog-pill-strip" class="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Saring gaya dan paket undangan" style="scrollbar-width: none;"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         3. CATALOG CONTENT (BROWSE SHELVES OR FILTERED GRID)
+    ══════════════════════════════════════════════════ -->
+    <section class="py-10 sm:py-12 px-5">
+      <div class="max-w-7xl mx-auto">
+        <!-- Mode 1: Curated Shelves (Default) -->
+        <div id="catalog-browse-view" class="space-y-14"></div>
+
+        <!-- Mode 2: Filtered / Search Grid -->
+        <div id="catalog-grid-view" class="hidden space-y-6">
+          <!-- Header & Reset -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 id="catalog-grid-heading" class="font-serif text-3xl sm:text-4xl font-bold text-[#17283C]">Semua Desain</h2>
+              <p id="catalog-grid-count" class="font-ui text-xs text-[#4A3828] mt-1">12 desain tersedia</p>
+            </div>
+            <button id="catalog-reset-btn" type="button"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D9D2C5] bg-white hover:border-[#17283C] font-ui text-xs font-semibold text-[#17283C] cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              Semua Desain
+            </button>
+          </div>
+
+          <!-- Secondary Bar: Smart Color Swatches + Sort Dropdown -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 py-3 px-4 rounded-2xl bg-white border border-[#E2DACB]">
+            <div id="catalog-color-strip" class="flex items-center flex-wrap gap-2"></div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <label for="catalog-sort" class="font-ui text-xs font-semibold text-[#4A3828]">Urutkan:</label>
+              <select id="catalog-sort" class="px-3.5 py-2 rounded-full border border-[#D9D2C5] bg-[#FAF8F4] font-ui text-xs font-semibold text-[#17283C] cursor-pointer">
+                <option value="rekomendasi">Rekomendasi</option>
+                <option value="populer">Paling Diminati</option>
+                <option value="terbaru">Terbaru</option>
+                <option value="termurah">Harga Terendah</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cards Grid -->
+          <div id="catalog-grid-cards" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
+
+          <!-- Load More -->
+          <div id="catalog-loadmore-wrap" class="hidden pt-4 text-center">
+            <button id="catalog-loadmore-btn" type="button" class="btn-outline-gold">
+              Muat Desain Lainnya
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty-state" class="hidden py-14 px-6 rounded-3xl bg-white border border-[#E2DACB] text-center max-w-xl mx-auto space-y-4">
+            <div class="w-12 h-12 rounded-full bg-[#F6F1E7] border border-[#D9D2C5] mx-auto flex items-center justify-center text-[#8B600A]">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#17283C]">Belum ada desain yang cocok</h3>
+            <p class="font-ui text-sm text-[#4A3828]">
+              Coba kata kunci lain atau hapus sebagian saringan. Anda juga bisa meminta desain khusus sesuai konsep acara Anda.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1 font-ui text-xs">
+              <span class="text-[#4A3828] py-1">Coba cepat:</span>
+              <button type="button" data-suggest-query="tanpa foto" class="px-3 py-1 rounded-full bg-[#F6F1E7] hover:bg-[#ECE4D0] text-[#17283C] cursor-pointer">Tanpa Foto</button>
+              <button type="button" data-suggest-query="jawa" class="px-3 py-1 rounded-full bg-[#F6F1E7] hover:bg-[#ECE4D0] text-[#17283C] cursor-pointer">Adat Jawa</button>
+              <button type="button" data-suggest-query="navy" class="px-3 py-1 rounded-full bg-[#F6F1E7] hover:bg-[#ECE4D0] text-[#17283C] cursor-pointer">Navy</button>
+              <button type="button" data-suggest-query="minimalis" class="px-3 py-1 rounded-full bg-[#F6F1E7] hover:bg-[#ECE4D0] text-[#17283C] cursor-pointer">Minimalis</button>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button type="button" data-reset-catalog class="btn-outline-gold py-2.5 px-5 text-xs">Reset Saringan</button>
+              <button type="button" data-open-order data-order-package="Paket Berlian (Rp 399.000)" data-order-theme="Custom Desain" class="btn-gold-pill py-2.5 px-5 text-xs">Minta Desain Custom</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         4. CUSTOM DESIGN REQUEST BANNER
+    ══════════════════════════════════════════════════ -->
+    <section id="custom-request" class="pb-20 pt-4 px-5">
+      <div class="max-w-7xl mx-auto rounded-3xl bg-[#17283C] text-[#FDFBF7] p-8 sm:p-12 border border-[#D4AF37]/35 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-2xl space-y-3">
+          <p class="section-eyebrow section-eyebrow-dark">Layanan Rancangan Khusus · Paket Berlian</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+            Ingin nuansa warna, ilustrasi lokasi, atau motif adat yang dibuat khusus?
+          </h2>
+          <p class="text-[#CBD5E1] text-base leading-relaxed">
+            Kirimkan contoh warna busana, foto referensi, atau tema acara Anda. Tim studio kami bantu meracik undangan eksklusif yang benar-benar terasa milik Anda berdua.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button id="catalog-custom-wa-btn" type="button" data-open-order data-order-package="Paket Berlian (Rp 399.000)" data-order-theme="Custom Desain"
+            class="btn-gold-pill">
+            Konsultasi Desain Custom
+          </button>
+          <a href="index.html#harga" class="btn-outline-ivory">
+            Lihat Paket Harga
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════
+       5. FOOTER
+  ══════════════════════════════════════════════════ -->
+  <footer class="bg-[#0F1B29] text-[#CBD5E1] py-14 px-5 border-t border-[#D4AF37]/25">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+      <div>
+        <span class="font-serif text-2xl font-bold text-[#FDFBF7] block">Zerion Tech Studio</span>
+        <p class="text-sm mt-3 leading-relaxed max-w-xs">
+          Atelier undangan pernikahan digital yang memadukan estetika editorial klasik dengan performa web modern.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-ui text-xs uppercase tracking-[0.2em] text-[#F0D080] font-bold mb-4">Navigasi</h3>
+        <ul class="space-y-2 font-ui text-sm">
+          <li><a href="index.html" class="hover:text-white transition">Beranda Utama</a></li>
+          <li><a href="design.html" class="hover:text-white transition text-[#F0D080]">Semua Koleksi Desain</a></li>
+          <li><a href="index.html#fitur" class="hover:text-white transition">Fitur Undangan</a></li>
+          <li><a href="index.html#harga" class="hover:text-white transition">Paket &amp; Harga</a></li>
+          <li><a href="index.html#faq" class="hover:text-white transition">Pertanyaan Umum</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-ui text-xs uppercase tracking-[0.2em] text-[#F0D080] font-bold mb-4">Kontak Studio</h3>
+        <ul class="space-y-2 font-ui text-sm">
+          <li>Bandung Barat, Jawa Barat</li>
+          <li><a href="mailto:hello@zeriontech.studio" class="hover:text-white transition">hello@zeriontech.studio</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram @zeriontech.studio</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-ui text-xs text-white/60">
+      <span>© 2026 Zerion Tech Studio. Seluruh hak cipta dilindungi.</span>
+      <span>Diracik di Bandung Barat</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Action -->
+  <button type="button" data-open-order data-order-package="Konsultasi Awal" aria-label="Konsultasi lewat WhatsApp"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#15803D] hover:bg-[#166534] text-white shadow-2xl border border-white/30 flex items-center justify-center cursor-pointer transition hover:scale-105">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  </button>
+
+  <!-- ══════════════════════════════════════════════════
+       QUICK-PREVIEW & GUEST NAME SIMULATOR MODAL
+  ══════════════════════════════════════════════════ -->
+  <dialog id="design-preview-modal" class="preview-dialog" aria-labelledby="modal-design-title">
+    <div class="p-5 sm:p-7 space-y-7">
+      <div class="grid md:grid-cols-12 gap-6 items-start">
+        <!-- Left: Interactive Phone Preview -->
+        <div class="md:col-span-5 flex flex-col items-center bg-[#EEEAE2] rounded-2xl p-4 sm:p-5 border border-[#E0D9CA]">
+          <div class="w-full flex items-center justify-between gap-2 mb-4">
+            <div class="inline-flex rounded-full border border-[#17283C]/15 p-1 bg-white" role="group" aria-label="Mode tampilan demo">
+              <button id="modal-mode-cover" type="button" aria-pressed="true"
+                class="px-3 py-1.5 rounded-full font-ui text-[11px] font-semibold cursor-pointer transition">
+                Sampul Tamu
+              </button>
+              <button id="modal-mode-open" type="button" aria-pressed="false"
+                class="px-3 py-1.5 rounded-full font-ui text-[11px] font-semibold cursor-pointer transition">
+                Isi Undangan
+              </button>
+            </div>
+          </div>
+
+          <div class="phone-bezel-compact">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen-compact">
+              <div id="modal-demo-loader" class="hidden absolute inset-0 z-10 bg-[#17283C] flex flex-col items-center justify-center text-[#FDFBF7] px-6 text-center">
+                <div class="w-9 h-9 rounded-full border-2 border-[#D4AF37]/30 border-t-[#D4AF37] animate-spin mb-3"></div>
+                <p class="font-ui text-[11px] uppercase tracking-widest text-[#F0D080]">Memuat Undangan</p>
+              </div>
+              <iframe id="modal-demo-iframe" title="Pratinjau undangan digital" loading="lazy"></iframe>
+              <div id="modal-concept-stage" class="hidden w-full h-full"></div>
+            </div>
+          </div>
+
+          <!-- Live Guest Name Simulation -->
+          <div class="w-full mt-4">
+            <label for="modal-guest-input" class="block font-ui text-[11px] font-semibold uppercase tracking-wider text-[#17283C] mb-1.5">
+              Coba Nama Tamu Anda di Sampul
+            </label>
+            <input id="modal-guest-input" type="text" value="Bapak Andi &amp; Keluarga"
+              placeholder="Ketik nama tamu untuk mencoba..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#3D5D75]/35 bg-white font-ui text-sm text-[#1E1C1A]">
+            <p id="modal-concept-note" class="hidden font-ui text-[11px] text-[#4A3828] mt-2 leading-relaxed">
+              Pratinjau konsep desain — warna, susunan foto, dan teks siap disesuaikan dengan acara Anda.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Details & Ordering -->
+        <div class="md:col-span-7 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="modal-photo-badge" class="font-ui text-[10px] uppercase tracking-[0.16em] font-bold px-3 py-1 rounded-full bg-[#ECE4D0] text-[#8B600A]">
+                  Dengan Foto
+                </span>
+                <span id="modal-tier-badge" class="font-ui text-[11px] font-semibold text-[#17283C] px-3 py-1 rounded-full border border-[#D9D2C5] bg-white">
+                  Paket Mahkota · Mulai Rp 199.000
+                </span>
+              </div>
+              <h2 id="modal-design-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#17283C] leading-tight">
+                Vintage Navy Luxury
+              </h2>
+              <p id="modal-design-couple" class="font-ui text-xs text-[#4A3828]">Contoh Mempelai: Rohman &amp; Hanipah</p>
+            </div>
+
+            <button id="modal-preview-close" type="button" aria-label="Tutup pratinjau desain"
+              class="w-10 h-10 rounded-full border border-[#17283C]/20 bg-white flex items-center justify-center text-[#17283C] hover:bg-[#17283C] hover:text-white cursor-pointer transition shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <p id="modal-design-desc" class="text-[#4A3828] leading-relaxed"></p>
+
+          <ul id="modal-design-highlights" class="space-y-2 font-ui"></ul>
+
+          <!-- Variants -->
+          <div id="modal-variants-wrap" class="pt-2 space-y-2 hidden">
+            <p class="font-ui text-xs font-semibold uppercase tracking-wider text-[#17283C]">Pilihan Nuansa Warna</p>
+            <div data-variant-list class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Metadata Spec Grid -->
+          <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#F6F1E7] border border-[#E5DEC9] font-ui text-xs">
+            <div>
+              <dt class="text-[#4A3828] text-[10px] uppercase tracking-wider">Format</dt>
+              <dd id="modal-meta-format" class="font-semibold text-[#17283C] mt-0.5">Dengan Foto</dd>
+            </div>
+            <div>
+              <dt class="text-[#4A3828] text-[10px] uppercase tracking-wider">Gaya</dt>
+              <dd id="modal-meta-style" class="font-semibold text-[#17283C] mt-0.5">Klasik</dd>
+            </div>
+            <div>
+              <dt class="text-[#4A3828] text-[10px] uppercase tracking-wider">Paket &amp; Warna</dt>
+              <dd id="modal-meta-tier" class="font-semibold text-[#17283C] mt-0.5">Mahkota</dd>
+            </div>
+            <div>
+              <dt class="text-[#4A3828] text-[10px] uppercase tracking-wider">Estimasi Jadi</dt>
+              <dd class="font-semibold text-[#17283C] mt-0.5">2–3 Hari Kerja</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="modal-order-btn" type="button" data-open-order data-order-package="Paket Mahkota (Rp 199.000)" data-order-theme="Vintage Navy Luxury"
+              class="btn-gold-pill flex-1 min-w-[190px]">
+              Pesan Desain Ini
+            </button>
+            <a id="modal-full-link" href="demos/vintage-navy/index.html" target="_blank" rel="noopener noreferrer"
+              class="btn-outline-gold flex-1 min-w-[170px]">
+              Buka Layar Penuh
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Designs -->
+      <div class="pt-6 border-t border-[#E5DEC9] space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#17283C]">Desain Serupa Lainnya</h3>
+        </div>
+        <div id="modal-related-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══════════════════════════════════════════════════
+       FRICTIONLESS QUICK-ORDER DIALOG (Native <dialog>)
+  ══════════════════════════════════════════════════ -->
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="order-dialog-title">
+    <form id="order-form" class="p-7 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-ui text-[10px] uppercase tracking-[0.24em] text-[#8B600A] font-bold">Lanjut ke WhatsApp</p>
+          <h3 id="order-dialog-title" class="font-serif text-3xl font-bold text-[#17283C] mt-1">Siapkan Pesan Singkat</h3>
+        </div>
+        <button id="order-close" type="button" aria-label="Tutup formulir konsultasi"
+          class="w-10 h-10 rounded-full border border-[#17283C]/20 flex items-center justify-center text-[#17283C] hover:bg-[#17283C] hover:text-white cursor-pointer transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-sm text-[#4A3828]">
+        Isi sekilas detail acara Anda agar tim kami langsung menyiapkan rekomendasi yang tepat saat chat WhatsApp terbuka.
+      </p>
+
+      <div class="space-y-4 font-ui text-sm">
+        <div>
+          <label for="order-package" class="block text-xs font-semibold uppercase tracking-wider text-[#17283C] mb-1.5">Paket Pilihan</label>
+          <select id="order-package" class="w-full px-4 py-2.5 rounded-xl border border-[#3D5D75]/35 bg-white">
+            <option value="Konsultasi Awal">Konsultasi Awal / Belum Memilih</option>
+            <option value="Paket Sakura (Rp 99.000)">Paket Sakura (Rp 99.000)</option>
+            <option value="Paket Mahkota (Rp 199.000)">Paket Mahkota (Rp 199.000)</option>
+            <option value="Paket Berlian (Rp 399.000)">Paket Berlian (Rp 399.000)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="order-theme" class="block text-xs font-semibold uppercase tracking-wider text-[#17283C] mb-1.5">Tema Diminati</label>
+          <select id="order-theme" class="w-full px-4 py-2.5 rounded-xl border border-[#3D5D75]/35 bg-white">
+            <option value="Vintage Navy Luxury">Vintage Navy Luxury (Dengan Foto)</option>
+            <option value="Custom Desain">Request Desain Custom</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="order-couple" class="block text-xs font-semibold uppercase tracking-wider text-[#17283C] mb-1.5">Nama Mempelai</label>
+            <input id="order-couple" type="text" placeholder="Contoh: Raka &amp; Sekar" class="w-full px-4 py-2.5 rounded-xl border border-[#3D5D75]/35 bg-white">
+          </div>
+          <div>
+            <label for="order-date" class="block text-xs font-semibold uppercase tracking-wider text-[#17283C] mb-1.5">Perkiraan Tanggal</label>
+            <input id="order-date" type="date" class="w-full px-4 py-2.5 rounded-xl border border-[#3D5D75]/35 bg-white">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-2.5">
+        <button type="submit" class="btn-gold-pill w-full">Buka WhatsApp Sekarang</button>
+        <a id="order-direct-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+          class="text-center font-ui text-xs text-[#4A3828] hover:text-[#17283C] underline underline-offset-4">
+          Lewati &amp; langsung chat tanpa mengisi form
+        </a>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/catalog-data.js" defer></script>
+  <script src="assets/js/catalog-ui.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

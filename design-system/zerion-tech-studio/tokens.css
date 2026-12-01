@@ -1,0 +1,95 @@
+/* ============================================================
+   Zerion Tech Studio — Three-Layer Design Tokens
+   Primitive -> Semantic -> Component
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ── 1. PRIMITIVES ── */
+  --p-navy-950: #0F1B29;
+  --p-navy-900: #17283C;
+  --p-navy-800: #1F334D;
+  --p-slate-700: #3D5D75;
+  --p-slate-600: #476882;
+  --p-slate-500: #557A95;
+  --p-slate-300: #CBD5E1;
+
+  --p-ivory-50: #FDFBF7;
+  --p-cream-100: #F6F1E7;
+  --p-parchment-200: #ECE4D0;
+
+  --p-gold-700: #8B600A;
+  --p-gold-600: #B8860B;
+  --p-gold-400: #D4AF37;
+  --p-gold-200: #F0D080;
+
+  --p-charcoal-900: #1E1C1A;
+  --p-brown-700: #4A3828;
+  --p-white: #FFFFFF;
+  --p-wa-green: #15803D;
+
+  --p-font-script: 'Great Vibes', cursive;
+  --p-font-serif: 'Cormorant Infant', Georgia, serif;
+  --p-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --p-space-xs: 4px;
+  --p-space-sm: 8px;
+  --p-space-md: 24px;
+  --p-space-lg: 32px;
+  --p-space-xl: 48px;
+  --p-space-2xl: 64px;
+  --p-space-3xl: 96px;
+
+  --p-radius-sm: 14px;
+  --p-radius-md: 20px;
+  --p-radius-lg: 28px;
+  --p-radius-pill: 9999px;
+
+  /* ── 2. SEMANTIC ── */
+  --color-primary: var(--p-slate-700);
+  --color-on-primary: var(--p-white);
+  --color-secondary: var(--p-gold-400);
+  --color-on-secondary: var(--p-navy-900);
+  --color-accent: var(--p-gold-700);
+
+  --color-background: var(--p-ivory-50);
+  --color-surface-alt: var(--p-cream-100);
+  --color-surface-parchment: var(--p-parchment-200);
+  --color-surface-dark: var(--p-navy-900);
+  --color-surface-dark-deep: var(--p-navy-950);
+
+  --color-text: var(--p-charcoal-900);
+  --color-text-muted: var(--p-brown-700);
+  --color-text-on-dark: var(--p-ivory-50);
+  --color-text-on-dark-muted: var(--p-slate-300);
+
+  --color-gold-on-light: var(--p-gold-700);
+  --color-gold-on-dark: var(--p-gold-200);
+  --color-border-gold: rgba(184, 134, 11, 0.28);
+  --color-border-slate: rgba(61, 93, 117, 0.22);
+  --color-ring: var(--p-gold-400);
+
+  --font-script: var(--p-font-script);
+  --font-heading: var(--p-font-serif);
+  --font-body: var(--p-font-serif);
+  --font-ui: var(--p-font-sans);
+
+  --space-xs: var(--p-space-xs);
+  --space-sm: var(--p-space-sm);
+  --space-md: var(--p-space-md);
+  --space-lg: var(--p-space-lg);
+  --space-xl: var(--p-space-xl);
+  --space-2xl: var(--p-space-2xl);
+  --space-3xl: var(--p-space-3xl);
+
+  --shadow-card: 0 14px 40px rgba(23, 40, 60, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 24px 56px rgba(23, 40, 60, 0.16), 0 6px 16px rgba(139, 96, 10, 0.12);
+
+  /* ── 3. COMPONENTS ── */
+  --btn-slate-bg: linear-gradient(135deg, #4D708C, #3D5D75);
+  --btn-slate-bg-hover: linear-gradient(135deg, #5B809D, #476882);
+  --btn-gold-bg: linear-gradient(135deg, #F0D080 0%, #D4AF37 55%, #C59B27 100%);
+  --card-ivory-bg: var(--p-ivory-50);
+  --card-radius: var(--p-radius-lg);
+}
