@@ -300,13 +300,13 @@ body {
 .floral-ambient-canvas::before {
   content: "";
   position: absolute;
-  inset: -12px;
-  background-image: url('../images/bg_vintage_floral_pink.jpg');
+  inset: -8px;
+  background-image: url('../images/bg_floral_blooms_pink.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: saturate(1.08) brightness(1.06);
-  transform: scale(1.02);
+  filter: saturate(1.06) brightness(1.02);
+  transform: scale(1.01);
 }
 
 .floral-ambient-canvas::after {
@@ -314,20 +314,18 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 16%, rgba(255, 247, 249, 0.72) 0%, transparent 56%),
-    radial-gradient(circle at 82% 48%, rgba(250, 224, 232, 0.56) 0%, transparent 60%),
-    radial-gradient(circle at 28% 82%, rgba(255, 247, 249, 0.74) 0%, transparent 56%),
-    linear-gradient(180deg, rgba(253, 244, 247, 0.52) 0%, rgba(249, 233, 238, 0.44) 50%, rgba(253, 244, 247, 0.58) 100%);
+    radial-gradient(circle at 50% 25%, rgba(255, 246, 248, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 245, 248, 0.24) 0%, rgba(253, 240, 244, 0.18) 50%, rgba(255, 245, 248, 0.26) 100%);
 }
 
 .floating-header-pill {
-  background: rgba(255, 249, 250, 0.66);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(184, 134, 11, 0.16);
+  background: rgba(255, 250, 251, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 134, 11, 0.22);
   border-radius: 22px;
   padding: 0.9rem 1.25rem;
-  box-shadow: 0 8px 24px rgba(74, 34, 48, 0.06);
+  box-shadow: 0 10px 26px rgba(74, 34, 48, 0.10);
 }
 
 /* ═══════════════════════════════════════════════════
