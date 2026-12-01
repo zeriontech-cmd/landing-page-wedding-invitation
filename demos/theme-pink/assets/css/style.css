@@ -273,10 +273,11 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════
-   CONTINUOUS AMBIENT FLORAL CANVAS & FROSTED GLASS CARDS
+   FLOWING MULTI-ZONE FLORAL BACKDROP & FROSTED GLASS CARDS
+   (Scrolls naturally with content — smooth masked crossfades)
 ═══════════════════════════════════════════════════ */
-.floral-ambient-canvas {
-  position: fixed;
+.floral-flow-backdrop {
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
@@ -284,38 +285,77 @@ body {
   background-color: #F7E5EA;
 }
 
-@media (min-width: 1024px) {
-  .floral-ambient-canvas {
-    left: 62%;
-    width: 38%;
-  }
-}
-@media (min-width: 1280px) {
-  .floral-ambient-canvas {
-    left: 65%;
-    width: 35%;
-  }
+#main-content > section {
+  position: relative;
+  z-index: 2;
 }
 
-.floral-ambient-canvas::before {
-  content: "";
+.floral-zone {
   position: absolute;
-  inset: -8px;
-  background-image: url('../images/bg_floral_blooms_pink.jpg');
+  left: 0;
+  right: 0;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: saturate(1.06) brightness(1.02);
-  transform: scale(1.01);
 }
 
-.floral-ambient-canvas::after {
+.floral-zone::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 25%, rgba(255, 246, 248, 0.16) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(255, 245, 248, 0.24) 0%, rgba(253, 240, 244, 0.18) 50%, rgba(255, 245, 248, 0.26) 100%);
+  pointer-events: none;
+}
+
+/* Zone 1: Hero & Ayat — Luminous Blush Peonies */
+.floral-zone--1 {
+  top: 0;
+  height: 33%;
+  background-image: url('../images/bg_floral_zone1.jpg');
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+}
+.floral-zone--1::after {
+  background: linear-gradient(180deg, rgba(255, 245, 248, 0.16) 0%, rgba(253, 240, 244, 0.22) 100%);
+}
+
+/* Zone 2: Couple, Countdown & Acara — Full Peony & Baby's Breath Garden */
+.floral-zone--2 {
+  top: 20%;
+  height: 36%;
+  background-image: url('../images/bg_floral_blooms_pink.jpg');
+  background-position: center center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+}
+.floral-zone--2::after {
+  background: linear-gradient(180deg, rgba(255, 246, 248, 0.18) 0%, rgba(253, 240, 244, 0.16) 100%);
+}
+
+/* Zone 3: Love Story, Galeri & Lokasi — Dusty Mauve & Rose Petals */
+.floral-zone--3 {
+  top: 44%;
+  height: 36%;
+  background-image: url('../images/bg_floral_zone3.jpg');
+  background-position: center center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 76%, transparent 100%);
+}
+.floral-zone--3::after {
+  background: linear-gradient(180deg, rgba(250, 232, 238, 0.16) 0%, rgba(246, 224, 232, 0.20) 100%);
+}
+
+/* Zone 4: RSVP, Ucapan, Amplop & Penutup — Warm Ivory-Blush Florals */
+.floral-zone--4 {
+  top: 68%;
+  height: 32%;
+  background-image: url('../images/bg_floral_zone4.jpg');
+  background-position: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%);
+}
+.floral-zone--4::after {
+  background: linear-gradient(180deg, rgba(255, 245, 248, 0.16) 0%, rgba(255, 246, 248, 0.24) 100%);
 }
 
 .floating-header-pill {
