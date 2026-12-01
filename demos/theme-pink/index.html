@@ -35,7 +35,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 
-<body class="bg-[#6D3B4C] text-[#2B1C21]">
+<body class="bg-[#F6E6EA] text-[#2B1C21]">
 
 <!-- ════════════════════════════════════════════════════
      REUSABLE SVG DEFS
@@ -320,7 +320,10 @@
   <!-- ══════════════════════════════════════════════════
        RIGHT ACTIVE INVITATION COLUMN (~35-38% on desktop, 100% on mobile)
   ══════════════════════════════════════════════════ -->
-  <div class="w-full min-w-0 max-w-full lg:ml-[62%] xl:ml-[65%] lg:w-[38%] xl:w-[35%] min-h-screen relative shadow-2xl bg-[#4A2230] overflow-x-hidden" id="invitation-container">
+  <div class="w-full min-w-0 max-w-full lg:ml-[62%] xl:ml-[65%] lg:w-[38%] xl:w-[35%] min-h-screen relative shadow-2xl bg-[#F7E5EA] overflow-x-hidden" id="invitation-container">
+
+    <!-- Continuous Ambient Pink Floral Canvas -->
+    <div class="floral-ambient-canvas" aria-hidden="true"></div>
 
     <!-- ── LEAF CURTAIN OVERLAY (2 Tangkai Bunga & Daun Asli per Sisi) ── -->
     <div id="leaf-curtain" aria-hidden="true">
@@ -368,12 +371,11 @@
     </section>
 
     <!-- ── SCROLLABLE MAIN CONTENT (Inside Right Pane) ── -->
-    <main id="main-content" class="overflow-x-hidden" style="opacity:0; pointer-events:none;">
+    <main id="main-content" class="relative z-10 overflow-x-hidden" style="opacity:0; pointer-events:none;">
 
       <!-- ── ① HERO ARCH: THE WEDDING OF ── -->
-      <section id="hero" class="relative py-14 px-5 bg-texture-floral-dark vintage-frame-section relative overflow-hidden" aria-label="Hero cover dalam">
-        <div class="arch-frame-container p-6 sm:p-8 text-center max-w-sm mx-auto relative z-10"
-          style="background: linear-gradient(180deg, rgba(253, 248, 249, 0.88) 0%, rgba(250, 240, 242, 0.82) 100%), url('assets/images/bg_arch_frame_pink.jpg') center center / cover no-repeat;">
+      <section id="hero" class="relative pt-14 pb-10 px-5 overflow-hidden" aria-label="Hero cover dalam">
+        <div class="arch-frame-container p-6 sm:p-8 text-center max-w-sm mx-auto relative z-10">
           
           <div class="pt-16 pb-12">
             <!-- Vintage Monogram -->
@@ -401,8 +403,8 @@
         </div>
       </section>
 
-      <!-- ── ② SECTION 2: FOTO PASANGAN + AYAT QS. AR-RUM: 21 (Persis Gambar 3) ── -->
-      <section id="quote-section" class="py-14 px-5 bg-texture-parchment vintage-frame-section relative overflow-hidden" aria-label="Ayat pernikahan dan foto pasangan">
+      <!-- ── ② SECTION 2: FOTO PASANGAN + AYAT QS. AR-RUM: 21 ── -->
+      <section id="quote-section" class="py-10 px-5 relative overflow-hidden" aria-label="Ayat pernikahan dan foto pasangan">
         <div class="card-ivory p-6 sm:p-8 text-center max-w-md mx-auto relative z-10" data-reveal>
 
           <!-- Foto Pasangan Dalam 1 Frame Ber-radius dengan Floral Corners -->
@@ -439,15 +441,15 @@
         </div>
       </section>
 
-      <!-- ── ③ SECTION 3: BRIDE & GROOM (Arch Frame Luxury Sesuai Referensi) ── -->
-      <section id="couple" class="py-14 px-5 bg-texture-floral-dark vintage-frame-section relative overflow-hidden" aria-label="Mempelai">
+      <!-- ── ③ SECTION 3: BRIDE & GROOM ── -->
+      <section id="couple" class="py-10 px-5 relative overflow-hidden" aria-label="Mempelai">
         <div class="space-y-7 max-w-md mx-auto relative z-10">
 
           <!-- Header -->
-          <div class="text-center text-white mb-6" data-reveal>
-            <p class="s-label s-label-dark mb-2">The Couple</p>
-            <h2 class="title-section-dark">Bride &amp; Groom</h2>
-            <p class="font-serif text-xs tracking-wider text-white/90 max-w-xs mx-auto mt-2 leading-relaxed">
+          <div class="text-center floating-header-pill mb-6" data-reveal>
+            <p class="s-label mb-1">The Couple</p>
+            <h2 class="title-section-main">Bride &amp; Groom</h2>
+            <p class="font-serif text-xs tracking-wider text-[#4D343B] max-w-xs mx-auto mt-2 leading-relaxed">
               Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.
             </p>
           </div>
@@ -472,7 +474,7 @@
             </a>
           </div>
 
-          <div class="text-center font-script text-4xl text-[#F0D080]" aria-hidden="true">&amp;</div>
+          <div class="text-center font-script text-4xl text-[#8B600A] drop-shadow-sm" aria-hidden="true">&amp;</div>
 
           <!-- Bride Card with Elegant Arch Frame -->
           <div class="card-couple-arch text-center" data-reveal>
@@ -498,22 +500,22 @@
       </section>
 
       <!-- ── ④ SECTION 4: SAVE THE DATE & COUNTDOWN ── -->
-      <section id="countdown" class="py-14 px-5 bg-texture-floral-dark vintage-frame-section text-white relative overflow-hidden" aria-label="Hitung mundur acara">
-        <div class="max-w-md mx-auto text-center relative z-10" data-reveal>
+      <section id="countdown" class="py-10 px-5 relative overflow-hidden" aria-label="Hitung mundur acara">
+        <div class="card-ivory p-5 sm:p-7 max-w-md mx-auto text-center relative z-10" data-reveal>
 
           <!-- Duo couple photo banner with arch frame -->
-          <div class="rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/50 mb-7 aspect-video relative">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-[#D4AF37]/45 mb-6 aspect-video relative">
             <img src="assets/images/couple_banner.jpg" alt="Raka dan Sekar" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none"></div>
           </div>
 
-          <div class="text-center text-white mb-6">
-            <p class="s-label s-label-dark mb-2">Save The Date</p>
-            <h2 class="title-section-dark">Menuju Hari Bahagia</h2>
+          <div class="text-center mb-5">
+            <p class="s-label mb-1">Save The Date</p>
+            <h2 class="title-section-main">Menuju Hari Bahagia</h2>
           </div>
 
           <!-- Countdown 4 Pill Boxes -->
-          <div class="grid grid-cols-4 gap-2.5 mb-6">
+          <div class="grid grid-cols-4 gap-2.5 mb-5">
             <div class="countdown-pill-box">
               <span class="countdown-pill-num" id="cd-days">00</span>
               <span class="countdown-pill-lbl">Hari</span>
@@ -532,7 +534,7 @@
             </div>
           </div>
 
-          <p class="font-serif text-xs text-white/90 italic max-w-xs mx-auto leading-relaxed">
+          <p class="font-serif text-xs text-[#4D343B] italic max-w-xs mx-auto leading-relaxed">
             Dan kami bersyukur, dipertemukan Allah di waktu terbaik, kini kami menanti hari istimewa kami.
           </p>
 
@@ -540,12 +542,12 @@
       </section>
 
       <!-- ── ⑤ SECTION 5: DETAIL ACARA AKAD & RESEPSI (Arch Crown Frame) ── -->
-      <section id="events" class="py-14 px-5 bg-texture-parchment vintage-frame-section relative overflow-hidden" aria-label="Rangkaian acara pernikahan">
+      <section id="events" class="py-10 px-5 relative overflow-hidden" aria-label="Rangkaian acara pernikahan">
         <div class="space-y-7 max-w-md mx-auto relative z-10">
 
           <!-- Section Header -->
-          <div class="text-center mb-6" data-reveal>
-            <p class="s-label mb-2">Wedding Events</p>
+          <div class="text-center floating-header-pill mb-6" data-reveal>
+            <p class="s-label mb-1">Wedding Events</p>
             <h2 class="title-section-main">Rangkaian Acara</h2>
           </div>
 
@@ -625,7 +627,7 @@
       </section>
 
       <!-- ── ⑥ SECTION 6: LOVE STORY TIMELINE ── -->
-      <section id="love-story" class="py-14 px-5 bg-texture-parchment vintage-frame-section relative overflow-hidden" aria-label="Love story">
+      <section id="love-story" class="py-10 px-5 relative overflow-hidden" aria-label="Love story">
         <div class="card-ivory p-6 sm:p-8 max-w-md mx-auto relative z-10" data-reveal>
           <div class="text-center mb-6">
             <p class="s-label mb-2">Our Story</p>
@@ -656,11 +658,11 @@
       </section>
 
       <!-- ── ⑦ SECTION 7: GALERI FOTO ── -->
-      <section id="gallery" class="py-14 px-5 bg-texture-floral-dark vintage-frame-section text-white relative overflow-hidden" aria-label="Galeri foto">
-        <div class="max-w-md mx-auto text-center relative z-10" data-reveal>
-          <div class="text-center text-white mb-6">
-            <p class="s-label s-label-dark mb-2">Our Moments</p>
-            <h2 class="title-section-dark">Galeri Foto</h2>
+      <section id="gallery" class="py-10 px-5 relative overflow-hidden" aria-label="Galeri foto">
+        <div class="card-ivory p-5 sm:p-7 max-w-md mx-auto text-center relative z-10" data-reveal>
+          <div class="text-center mb-6">
+            <p class="s-label mb-1">Our Moments</p>
+            <h2 class="title-section-main">Galeri Foto</h2>
           </div>
 
           <div class="grid grid-cols-2 gap-3" role="list">
@@ -681,7 +683,7 @@
       </section>
 
       <!-- ── ⑧ SECTION 8: PETA LOKASI ── -->
-      <section id="location" class="py-14 px-5 bg-texture-parchment vintage-frame-section relative overflow-hidden" aria-label="Lokasi">
+      <section id="location" class="py-10 px-5 relative overflow-hidden" aria-label="Lokasi">
         <div class="card-ivory p-6 sm:p-8 max-w-md mx-auto text-center relative z-10" data-reveal>
           <div class="text-center mb-6">
             <p class="s-label mb-2">Venue</p>
@@ -703,7 +705,7 @@
       </section>
 
       <!-- ── ⑨ SECTION 9: RSVP FORM ── -->
-      <section id="rsvp" class="py-14 px-5 bg-texture-floral-dark vintage-frame-section relative overflow-hidden" aria-label="RSVP">
+      <section id="rsvp" class="py-10 px-5 relative overflow-hidden" aria-label="RSVP">
         <div class="card-ivory p-6 sm:p-8 max-w-md mx-auto relative z-10" data-reveal>
           <div class="text-center mb-6">
             <p class="s-label mb-2">Konfirmasi</p>
@@ -742,7 +744,7 @@
       </section>
 
       <!-- ── ⑩ SECTION 10: WISHES / GUESTBOOK ── -->
-      <section id="wishes" class="py-14 px-5 bg-texture-parchment vintage-frame-section relative overflow-hidden" aria-label="Ucapan">
+      <section id="wishes" class="py-10 px-5 relative overflow-hidden" aria-label="Ucapan">
         <div class="card-ivory p-6 sm:p-8 max-w-md mx-auto relative z-10" data-reveal>
           <div class="text-center mb-6">
             <p class="s-label mb-2">Doa Restu</p>
@@ -760,7 +762,7 @@
       </section>
 
       <!-- ── ⑪ SECTION 11: AMPLOP DIGITAL (Luxury VIP Bank Card Sesuai Referensi) ── -->
-      <section id="gift" class="py-14 px-5 bg-texture-floral-dark vintage-frame-section relative overflow-hidden" aria-label="Amplop digital">
+      <section id="gift" class="py-10 px-5 relative overflow-hidden" aria-label="Amplop digital">
         <div class="card-ivory p-6 sm:p-8 max-w-md mx-auto text-center relative z-10" data-reveal>
           <div class="text-center mb-6">
             <p class="s-label mb-2">Tanda Kasih</p>
@@ -840,21 +842,21 @@
       </section>
 
       <!-- ── ⑫ SECTION 12: PENUTUP & FOOTER ── -->
-      <section id="closing" class="py-16 px-5 bg-texture-floral-dark text-white text-center relative overflow-hidden" aria-label="Penutup">
-        <div class="max-w-md mx-auto relative z-10" data-reveal>
-          <div class="text-center mb-6">
-            <div class="text-[#D4AF37] text-3xl mb-2">❧</div>
-            <h2 class="title-section-dark">Terima Kasih</h2>
+      <section id="closing" class="pt-10 pb-16 px-5 text-center relative overflow-hidden" aria-label="Penutup">
+        <div class="card-ivory p-7 sm:p-9 max-w-md mx-auto relative z-10" data-reveal>
+          <div class="text-center mb-5">
+            <div class="text-[#8B600A] text-3xl mb-2">❧</div>
+            <h2 class="title-section-main">Terima Kasih</h2>
           </div>
-          <p class="font-serif text-xs text-white/85 leading-relaxed italic max-w-xs mx-auto">
+          <p class="font-serif text-xs sm:text-sm text-[#4D343B] leading-relaxed italic max-w-xs mx-auto">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
           </p>
-          <p class="font-script text-5xl text-[#F0D080] mt-6">Raka &amp; Sekar</p>
-          <p class="font-serif text-[11px] tracking-widest text-[#D4AF37] uppercase mt-2">1 Januari 2027 · Jakarta</p>
-        </div>
+          <p class="font-script text-5xl text-[#8B600A] mt-6">Raka &amp; Sekar</p>
+          <p class="font-serif text-[11px] tracking-widest text-[#5E2F40] font-semibold uppercase mt-2">1 Januari 2027 · Jakarta</p>
 
-        <div class="mt-14 pt-6 border-t border-white/10 text-center text-[10px] text-white/40 tracking-widest uppercase relative z-10">
-          © 2027 Zerion Tech Studio. All rights reserved.
+          <div class="mt-8 pt-5 border-t border-[#8B600A]/20 text-center text-[10px] text-[#5E2F40]/70 tracking-widest uppercase">
+            © 2027 Zerion Tech Studio. All rights reserved.
+          </div>
         </div>
       </section>
 

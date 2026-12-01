@@ -44,7 +44,7 @@ html { scroll-behavior: smooth; color-scheme: light !important; overflow-x: hidd
 
 body {
   font-family: var(--font-serif);
-  background: #6D3B4C;
+  background: #F6E6EA;
   color: var(--charcoal-text);
   overflow-x: hidden;
   max-width: 100vw;
@@ -61,32 +61,33 @@ body {
 .title-section-main {
   font-family: var(--font-script);
   font-size: clamp(3rem, 7.5vw, 4.6rem);
-  color: #1A1208;
+  color: #3E1D28;
   line-height: 1.15;
-  text-shadow: 0 1px 2px rgba(184,134,11,0.22);
+  text-shadow: 0 2px 14px rgba(255, 248, 250, 0.95), 0 1px 2px rgba(184, 134, 11, 0.2);
 }
 
 .title-section-dark {
   font-family: var(--font-script);
   font-size: clamp(3rem, 7.5vw, 4.6rem);
-  color: #FDFBF7;
+  color: #3E1D28;
   line-height: 1.15;
-  text-shadow: 0 2px 14px rgba(0,0,0,0.6), 0 0 18px rgba(212,175,55,0.45);
+  text-shadow: 0 2px 16px rgba(255, 248, 250, 0.96), 0 0 28px rgba(255, 248, 250, 0.85);
 }
 
 .s-label {
   display: inline-block;
   font-family: var(--font-serif);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold-dark);
+  text-shadow: 0 1px 10px rgba(255, 248, 250, 0.95);
 }
 
 .s-label-dark {
-  color: #F0D080 !important;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  color: var(--gold-dark) !important;
+  text-shadow: 0 1px 10px rgba(255, 248, 250, 0.95);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -272,49 +273,73 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════
-   TEXTURED BACKGROUNDS (Vintage Botanical / Parchment)
+   CONTINUOUS AMBIENT FLORAL CANVAS & FROSTED GLASS CARDS
 ═══════════════════════════════════════════════════ */
-.bg-texture-parchment {
-  background-color: #FAF0F2;
-  background-image: 
-    linear-gradient(180deg, rgba(253, 246, 248, 0.92) 0%, rgba(253, 248, 249, 0.88) 50%, rgba(250, 240, 242, 0.94) 100%),
-    url('../images/bg_parchment_pink.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.floral-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #F7E5EA;
 }
 
-.bg-texture-floral-dark {
-  background-color: #7D4456;
-  background-image: 
-    linear-gradient(180deg, rgba(74, 34, 48, 0.90) 0%, rgba(138, 79, 96, 0.84) 50%, rgba(62, 26, 38, 0.92) 100%),
-    url('../images/bg_vintage_floral_pink.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+@media (min-width: 1024px) {
+  .floral-ambient-canvas {
+    left: 62%;
+    width: 38%;
+  }
+}
+@media (min-width: 1280px) {
+  .floral-ambient-canvas {
+    left: 65%;
+    width: 35%;
+  }
 }
 
-.vintage-frame-section {
-  position: relative;
-}
-.vintage-frame-section::before {
+.floral-ambient-canvas::before {
   content: "";
   position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(212, 175, 55, 0.28);
-  border-radius: 20px;
-  pointer-events: none;
-  z-index: 1;
+  inset: -12px;
+  background-image: url('../images/bg_vintage_floral_pink.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(1.08) brightness(1.06);
+  transform: scale(1.02);
+}
+
+.floral-ambient-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255, 247, 249, 0.72) 0%, transparent 56%),
+    radial-gradient(circle at 82% 48%, rgba(250, 224, 232, 0.56) 0%, transparent 60%),
+    radial-gradient(circle at 28% 82%, rgba(255, 247, 249, 0.74) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(253, 244, 247, 0.52) 0%, rgba(249, 233, 238, 0.44) 50%, rgba(253, 244, 247, 0.58) 100%);
+}
+
+.floating-header-pill {
+  background: rgba(255, 249, 250, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 134, 11, 0.16);
+  border-radius: 22px;
+  padding: 0.9rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(74, 34, 48, 0.06);
 }
 
 /* ═══════════════════════════════════════════════════
-   CARDS & FRAMES WITH DYNAMIC ENTRANCE
+   CARDS & FRAMES (Frosted Ivory Glass)
 ═══════════════════════════════════════════════════ */
 .card-ivory {
-  background: var(--bg-ivory);
-  border: 1px solid rgba(184,134,11,0.18);
+  background: rgba(255, 250, 251, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 134, 11, 0.24);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 14px 38px rgba(74, 34, 48, 0.10), 0 2px 8px rgba(0, 0, 0, 0.03);
   position: relative;
   overflow: hidden;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -325,13 +350,14 @@ body {
 }
 
 .card-slate {
-  background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(85,122,149,0.2);
+  background: rgba(255, 250, 251, 0.82);
+  border: 1px solid rgba(184, 134, 11, 0.22);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 .card-slate:hover {
@@ -341,13 +367,15 @@ body {
 
 /* Arch Frame Card for Bride & Groom */
 .card-couple-arch {
-  background: #FDFBF7;
+  background: rgba(255, 250, 251, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 140px 140px 24px 24px;
-  border: 1.5px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 
-    0 16px 36px rgba(16, 28, 40, 0.16),
-    inset 0 0 0 5px #FDFBF7,
-    inset 0 0 0 6.5px rgba(212, 175, 55, 0.3);
+  border: 1.5px solid rgba(212, 175, 55, 0.42);
+  box-shadow:
+    0 16px 36px rgba(74, 34, 48, 0.12),
+    inset 0 0 0 5px rgba(255, 250, 251, 0.72),
+    inset 0 0 0 6.5px rgba(212, 175, 55, 0.28);
   padding: 2.4rem 1.6rem 2rem;
   position: relative;
   overflow: hidden;
@@ -355,7 +383,7 @@ body {
 }
 .card-couple-arch:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 45px rgba(16, 28, 40, 0.22);
+  box-shadow: 0 20px 45px rgba(74, 34, 48, 0.16);
 }
 
 .couple-arch-photo-wrap {
@@ -365,7 +393,7 @@ body {
   border-radius: 120px 120px 16px 16px;
   overflow: hidden;
   border: 2.5px solid #D4AF37;
-  box-shadow: 0 8px 20px rgba(23, 40, 60, 0.15);
+  box-shadow: 0 8px 20px rgba(74, 34, 48, 0.14);
   position: relative;
 }
 
@@ -384,9 +412,11 @@ body {
   position: relative;
   border-radius: 200px 200px 28px 28px;
   overflow: hidden;
-  border: 2px solid rgba(212,175,55,0.45);
-  box-shadow: var(--shadow-float);
-  background: #FDFBF7;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 18px 46px rgba(74, 34, 48, 0.13);
+  background: rgba(255, 250, 251, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: transform 0.4s ease;
 }
 .arch-frame-container:hover {
@@ -395,13 +425,15 @@ body {
 
 /* Event cards with Arch Crown styling */
 .event-arch-card {
-  background: #FDFBF7;
+  background: rgba(255, 250, 251, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 120px 120px 24px 24px;
-  border: 1.5px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 
-    0 16px 40px rgba(16, 28, 40, 0.15),
-    inset 0 0 0 5px #FDFBF7,
-    inset 0 0 0 6.5px rgba(212, 175, 55, 0.25);
+  border: 1.5px solid rgba(212, 175, 55, 0.42);
+  box-shadow:
+    0 16px 40px rgba(74, 34, 48, 0.12),
+    inset 0 0 0 5px rgba(255, 250, 251, 0.72),
+    inset 0 0 0 6.5px rgba(212, 175, 55, 0.24);
   padding: 3rem 1.6rem 2.4rem;
   text-align: center;
   position: relative;
@@ -588,23 +620,25 @@ body {
    COUNTDOWN BOXES
 ═══════════════════════════════════════════════════ */
 .countdown-pill-box {
-  background: #FFFFFF;
-  border: 1px solid rgba(85,122,149,0.25);
+  background: rgba(255, 250, 251, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 134, 11, 0.25);
   border-radius: var(--radius-md);
   padding: 1.1rem 0.6rem;
   text-align: center;
-  box-shadow: 0 6px 18px rgba(23,40,60,0.08);
+  box-shadow: 0 6px 18px rgba(74, 34, 48, 0.08);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 .countdown-pill-box:hover {
   transform: translateY(-2px);
-  border-color: #557A95;
+  border-color: #B56E82;
 }
 .countdown-pill-num {
   font-family: var(--font-serif);
   font-size: clamp(2.2rem, 5.5vw, 3rem);
-  font-weight: 500;
-  color: var(--navy-text);
+  font-weight: 600;
+  color: var(--navy-deep);
   line-height: 1;
 }
 .countdown-pill-lbl {
@@ -613,7 +647,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #9E6374;
+  color: #8B4A5D;
   margin-top: 0.35rem;
 }
 
@@ -628,9 +662,9 @@ body {
   min-height: 140px;
   border-radius: 1rem;
   overflow: hidden;
-  background-color: #5E2F40;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 8px 24px rgba(74, 34, 48, 0.28);
+  background-color: #F4E4E8;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(74, 34, 48, 0.14);
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   will-change: transform;
@@ -756,30 +790,30 @@ body {
    CUSTOM SCROLLBAR
 ═══════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #6D3B4C; }
+::-webkit-scrollbar-track { background: #F4DCE2; }
 ::-webkit-scrollbar-thumb { background: #B56E82; border-radius: 3px; }
 
 /* ═══════════════════════════════════════════════════
-   DISABLE DARK MODE OVERRIDES (Keep ivory cards consistent)
+   DISABLE DARK MODE OVERRIDES (Keep ivory glass cards consistent)
 ═══════════════════════════════════════════════════ */
 @media (prefers-color-scheme: dark) {
   :root, html, body {
     color-scheme: light !important;
   }
-  .card-ivory, .card-slate, .card-couple-arch, .event-arch-card {
-    background-color: #FDFBF7 !important;
-    color: #1C2833 !important;
+  .card-ivory, .card-slate, .card-couple-arch, .event-arch-card, .arch-frame-container {
+    background-color: rgba(255, 250, 251, 0.84) !important;
+    color: #2B1C21 !important;
   }
   .event-wedding-card {
-    background-color: #FDFBF7 !important;
-    color: #1C2833 !important;
+    background-color: rgba(255, 250, 251, 0.84) !important;
+    color: #2B1C21 !important;
   }
   .bank-card-mockup {
     color: #FFFFFF !important;
   }
   .countdown-pill-box {
-    background-color: #FFFFFF !important;
-    color: #1C2833 !important;
+    background-color: rgba(255, 250, 251, 0.84) !important;
+    color: #2B1C21 !important;
   }
   .form-input-pill, .form-select-pill, .form-textarea-pill {
     background-color: #FFFFFF !important;
